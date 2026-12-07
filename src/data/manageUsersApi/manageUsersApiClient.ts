@@ -7,7 +7,7 @@ export default class ManageUsersApiClient extends RestClient {
     super('Manage Users API Client', config, logger)
   }
 
-  async getUserCaseloadDetail(userToken: string): Promise<UserCaseloadDetail> {
+  getUserCaseloadDetail(userToken: string): Promise<UserCaseloadDetail> {
     return this.get({ path: '/users/me/caseloads' }, asUser(userToken))
   }
 }

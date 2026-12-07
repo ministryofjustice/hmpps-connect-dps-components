@@ -4,6 +4,7 @@ import { PrisonUser } from './types/HmppsUser'
 import CaseLoadService from './caseLoadService'
 import ManageUsersApiClient from './data/manageUsersApi/manageUsersApiClient'
 import CaseLoad from './types/CaseLoad'
+import { UserCaseloadDetail } from './types/UserCaseLoadDetail'
 
 describe('retrieveCaseLoadData', () => {
   let req: Request
@@ -37,7 +38,7 @@ describe('retrieveCaseLoadData', () => {
     },
   ]
 
-  const userCaseloadDetail = {
+  const userCaseloadDetail: UserCaseloadDetail = {
     username: 'user1',
     active: true,
     accountType: 'GENERAL',
