@@ -3,8 +3,8 @@ import CaseLoadService from '../caseLoadService'
 
 export default function retrieveCaseLoadData({
   logger = console,
-  prisonApiConfig,
+  manageUsersApiConfig,
 }: Parameters<typeof CaseLoadService.create>[0]): RequestHandler {
-  const service = CaseLoadService.create({ logger, prisonApiConfig })
+  const service = CaseLoadService.create({ logger, manageUsersApiConfig })
   return service.retrieveCaseLoadData()
 }

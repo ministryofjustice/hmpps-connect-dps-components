@@ -2,12 +2,14 @@ import { Request, Response } from 'express'
 import Logger from 'bunyan'
 import { PrisonUser } from './types/HmppsUser'
 import CaseLoadService from './caseLoadService'
-import PrisonApiClient from './data/prisonApi/prisonApiClient'
+import ManageUsersApiClient from './data/manageUsersApi/manageUsersApiClient'
+import CaseLoad from './types/CaseLoad'
+import { UserCaseloadDetail } from './types/UserCaseLoadDetail'
 
 describe('retrieveCaseLoadData', () => {
   let req: Request
   let res: Response
-  let prisonApiClientMock: PrisonApiClient
+  let manageUsersApiClientMock: ManageUsersApiClient
   let caseLoadService: CaseLoadService
   let loggerMock: Logger
 
@@ -17,7 +19,7 @@ describe('retrieveCaseLoadData', () => {
 
   const activeCaseLoadId = 'KMI'
 
-  const activeCaseLoad = {
+  const activeCaseLoad: CaseLoad = {
     caseLoadId: activeCaseLoadId,
     description: 'Kirkham (HMP)',
     type: 'INST',
@@ -25,7 +27,7 @@ describe('retrieveCaseLoadData', () => {
     currentlyActive: true,
   }
 
-  const caseLoads = [
+  const caseLoads: CaseLoad[] = [
     activeCaseLoad,
     {
       caseLoadId: 'LEI',
@@ -36,6 +38,29 @@ describe('retrieveCaseLoadData', () => {
     },
   ]
 
+  const userCaseloadDetail: UserCaseloadDetail = {
+    username: 'user1',
+    active: true,
+    accountType: 'GENERAL',
+    activeCaseload: {
+      id: activeCaseLoadId,
+      name: 'Kirkham (HMP)',
+      function: 'GENERAL',
+    },
+    caseloads: [
+      {
+        id: activeCaseLoadId,
+        name: 'Kirkham (HMP)',
+        function: 'GENERAL',
+      },
+      {
+        id: 'LEI',
+        name: 'Leeds (HMP)',
+        function: 'GENERAL',
+      },
+    ],
+  }
+
   beforeEach(() => {
     jest.resetAllMocks()
 
@@ -45,11 +70,11 @@ describe('retrieveCaseLoadData', () => {
       error: jest.fn(),
     } as unknown as Logger
 
-    prisonApiClientMock = {
-      getUserCaseLoads: jest.fn(),
-    } as unknown as PrisonApiClient
+    manageUsersApiClientMock = {
+      getUserCaseloadDetail: jest.fn(),
+    } as unknown as ManageUsersApiClient
 
-    caseLoadService = new CaseLoadService(loggerMock, prisonApiClientMock)
+    caseLoadService = new CaseLoadService(loggerMock, manageUsersApiClientMock)
   })
 
   it('Should use shared data from feComponents and refresh the cache', async () => {
@@ -77,7 +102,7 @@ describe('retrieveCaseLoadData', () => {
     expect(req.session?.activeCaseLoad).toEqual(activeCaseLoad)
     expect(req.session?.activeCaseLoadId).toEqual(activeCaseLoadId)
 
-    expect(prisonApiClientMock.getUserCaseLoads).not.toHaveBeenCalled()
+    expect(manageUsersApiClientMock.getUserCaseloadDetail).not.toHaveBeenCalled()
   })
 
   it('Should handle no activeCaseLoad', async () => {
@@ -104,7 +129,7 @@ describe('retrieveCaseLoadData', () => {
     expect(req.session?.activeCaseLoad).toBeUndefined()
     expect(req.session?.activeCaseLoadId).toBeUndefined()
 
-    expect(prisonApiClientMock.getUserCaseLoads).not.toHaveBeenCalled()
+    expect(manageUsersApiClientMock.getUserCaseloadDetail).not.toHaveBeenCalled()
   })
 
   it('Should use cached data where feComponents.sharedData is not available', async () => {
@@ -122,14 +147,14 @@ describe('retrieveCaseLoadData', () => {
     expect(localsUser.activeCaseLoad).toEqual(activeCaseLoad)
     expect(localsUser.activeCaseLoadId).toEqual(activeCaseLoadId)
 
-    expect(prisonApiClientMock.getUserCaseLoads).not.toHaveBeenCalled()
+    expect(manageUsersApiClientMock.getUserCaseloadDetail).not.toHaveBeenCalled()
   })
 
-  it('Should call Prison API when there is no cached data available', async () => {
+  it('Should call Manage Users API when there is no cached data available', async () => {
     req = { session: {} } as Request
     res = { locals: { user: prisonUser } } as unknown as Response
 
-    prisonApiClientMock.getUserCaseLoads = jest.fn(async () => caseLoads)
+    manageUsersApiClientMock.getUserCaseloadDetail = jest.fn(async () => userCaseloadDetail)
 
     await caseLoadService.retrieveCaseLoadData()(req, res, next)
 
@@ -142,29 +167,29 @@ describe('retrieveCaseLoadData', () => {
     expect(req.session?.activeCaseLoad).toEqual(activeCaseLoad)
     expect(req.session?.activeCaseLoadId).toEqual(activeCaseLoadId)
 
-    expect(prisonApiClientMock.getUserCaseLoads).toHaveBeenCalledWith(prisonUser.token)
+    expect(manageUsersApiClientMock.getUserCaseloadDetail).toHaveBeenCalledWith(prisonUser.token)
   })
 
-  it('Should propagate error from Prison API client', async () => {
+  it('Should propagate error from Manage Users API client', async () => {
     req = { session: {} } as Request
     res = { locals: { user: prisonUser } } as unknown as Response
 
     const error = new Error('Error')
 
-    prisonApiClientMock.getUserCaseLoads = jest.fn().mockRejectedValue(error)
+    manageUsersApiClientMock.getUserCaseloadDetail = jest.fn().mockRejectedValue(error)
 
     await caseLoadService.retrieveCaseLoadData()(req, res, next)
 
     expect(next).toHaveBeenCalledWith(error)
   })
 
-  it('Should do nothing if user is not a NOMIS user', async () => {
+  it('Should do nothing if user is not a prison user', async () => {
     req = { session: {} } as Request
     res = { locals: { user: { authSource: 'external' } } } as unknown as Response
 
     await caseLoadService.retrieveCaseLoadData()(req, res, next)
 
-    expect(prisonApiClientMock.getUserCaseLoads).not.toHaveBeenCalled()
+    expect(manageUsersApiClientMock.getUserCaseloadDetail).not.toHaveBeenCalled()
   })
 
   it('Should throw an error if user session is not available', async () => {

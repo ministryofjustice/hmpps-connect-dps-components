@@ -28,8 +28,8 @@ export interface PrisonUser extends BaseUser {
   authSource: 'nomis'
   staffId: number
   caseLoads: CaseLoad[]
-  activeCaseLoad?: CaseLoad
-  activeCaseLoadId?: string
+  activeCaseLoad?: CaseLoad | null
+  activeCaseLoadId?: string | null
   allocationJobResponsibilities?: AllocationJobResponsibility[]
 }
 

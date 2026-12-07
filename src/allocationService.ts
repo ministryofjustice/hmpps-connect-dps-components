@@ -37,7 +37,7 @@ export default class AllocationService {
             req.session.allocationJobResponsibilities = res.locals.feComponents.sharedData.allocationJobResponsibilities
           }
 
-          // If cache is empty, fetch data from Prison API
+          // If cache is empty, fetch data from Allocations API
           if (!req.session.allocationJobResponsibilities) {
             this.logger.info(
               `Falling back to Allocations API to retrieve job responsibilities for: ${res.locals.user.username}`,
