@@ -9,8 +9,8 @@ export declare global {
   namespace Express {
     interface SessionData {
       caseLoads?: CaseLoad[]
-      activeCaseLoad?: CaseLoad
-      activeCaseLoadId?: string
+      activeCaseLoad?: CaseLoad | null
+      activeCaseLoadId?: string | null
       allocationJobResponsibilities?: AllocationJobResponsibility[]
     }
 

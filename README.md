@@ -25,8 +25,8 @@ It requires:
  - to be run AFTER helmet middleware
  - API configs defined for the following:
    - [Component API](https://github.com/ministryofjustice/hmpps-micro-frontend-components)
-   - (If using the [caseload data middleware](./src/middleware/retrieveCaseLoadData.ts)) - Prison API
-   - (If using the [allocation job responsibilities middleware](./src/middleware/retrieveAllocationJobResponsibilities.ts)) - Allocations API config
+   - (If using the [caseload data middleware](./src/middleware/retrieveCaseLoadData.ts)) - HMPPS Manage Users API
+   - (If using the [allocation job responsibilities middleware](./src/middleware/retrieveAllocationJobResponsibilities.ts)) - Allocations API
  - IF you are using the `retrieveAllocationJobResponsibilities` middleware you will need the
    `@ministryofjustice/hmpps-auth-clients` [package](https://github.com/ministryofjustice/hmpps-typescript-lib/tree/main/packages/auth-clients)
 to be installed and setup so that you are able to create `AuthenticationClient` objects.
@@ -233,7 +233,7 @@ optional middleware which populates:
 
 It uses the `sharedData` object if it is present and caches in `req.session` so that any subsequent routes that do not
 use the component middleware can still use the data. If there is no data in the cache, it will fall back to making a
-call to Prison API to retrieve the data using the user token.
+call to HMPPS Manage Users API to retrieve the data using the user token.
 
 To enable this, add the middleware after the component middleware as follows:
 
@@ -242,7 +242,7 @@ import { retrieveCaseLoadData } from '@ministryofjustice/hmpps-connect-dps-compo
 
 app.use(retrieveCaseLoadData({
   logger,
-  prisonApiConfig: config.apis.prisonApi,
+  manageUsersApiConfig: config.apis.manageUsersApi,
 }))
 ```
 
@@ -279,9 +279,9 @@ does not need any specific role.
 
 ### Note
 
-In the event of a failure to retrieve the components, the package will populate the html fields with fallback components.
+In the event of a failure to retrieve the components, the package will populate the HTML fields with fallback components.
 The `feComponents.sharedData` will not be populated, but if you use the retrieveCaseLoadData middleware (see above) it
-will either take case load data from the cache or make a call to the Prison API to retrieve it.
+will either take case load data from the cache or make a call to the HMPPS Manage Users API to retrieve it.
 
 
 ## For library developers:
