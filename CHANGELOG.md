@@ -1,5 +1,10 @@
 # Change log
 
+## 9.1.0
+
+Caseload `type` field is labelled as deprecated since it is made up when loading from manage-users api.
+Improvement to accessibility of fallback header component.
+
 ## 9.0.0
 
 The `retrieveCaseLoadData` middleware is used to provide user caseload data retrieved from the Micro-Frontend
