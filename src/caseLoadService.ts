@@ -49,17 +49,15 @@ export default class CaseLoadService {
               caseloadFunction: c.function,
               currentlyActive: c.id === userCaseloadDetail.activeCaseload?.id,
             }))
-            const activeCaseLoad = (
-              userCaseloadDetail.activeCaseload
-                ? {
-                    caseLoadId: userCaseloadDetail.activeCaseload.id,
-                    description: userCaseloadDetail.activeCaseload.name,
-                    type: 'INST',
-                    caseloadFunction: userCaseloadDetail.activeCaseload.function,
-                    currentlyActive: true,
-                  }
-                : null
-            ) satisfies CaseLoad | null
+            const activeCaseLoad = userCaseloadDetail.activeCaseload
+              ? <CaseLoad>{
+                  caseLoadId: userCaseloadDetail.activeCaseload.id,
+                  description: userCaseloadDetail.activeCaseload.name,
+                  type: 'INST',
+                  caseloadFunction: userCaseloadDetail.activeCaseload.function,
+                  currentlyActive: true,
+                }
+              : null
             req.session.caseLoads = caseLoads
             req.session.activeCaseLoad = activeCaseLoad
             req.session.activeCaseLoadId = activeCaseLoad?.caseLoadId
