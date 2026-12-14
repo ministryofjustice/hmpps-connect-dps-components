@@ -1,5 +1,9 @@
 # Change log
 
+## 9.2.0
+
+Updated installation script to work with latest hmpps-template-typescript project.
+
 ## 9.1.0
 
 Caseload `type` field is labelled as deprecated since it is made up when loading from manage-users api.
