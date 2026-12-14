@@ -5,6 +5,7 @@
 /dist/
 /coverage/
 /ministryofjustice-*.tgz
+/test-installation/
 /.eslintcache
 
 **/.DS_Store
