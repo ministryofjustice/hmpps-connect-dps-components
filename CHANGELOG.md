@@ -1,5 +1,9 @@
 # Change log
 
+## 9.2.1
+
+Fix to 9.2.0: the patched SCSS stylesheet did not build due to a name clash.
+
 ## 9.2.0
 
 Updated installation script to work with latest hmpps-template-typescript project.
