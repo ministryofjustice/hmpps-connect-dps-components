@@ -2,12 +2,11 @@ diff --git a/assets/scss/index.scss b/assets/scss/index.scss
 index 70feedd..a7cd9fd 100644
 --- a/assets/scss/index.scss
 +++ b/assets/scss/index.scss
-@@ -6,6 +6,8 @@ $govuk-page-width: $moj-page-width;
+@@ -6,6 +6,7 @@ $govuk-page-width: $moj-page-width;
    $govuk-page-width: 1170px,
  );
  @use 'pkg:@ministryofjustice/frontend';
-+@use "@ministryofjustice/hmpps-connect-dps-components/dist/assets/footer";
-+@use "@ministryofjustice/hmpps-connect-dps-components/dist/assets/header-bar";
++@use '@ministryofjustice/hmpps-connect-dps-components/dist/assets/all' as dps-components;
 
  @use './components/header-bar';
  @use './overrides/local';
