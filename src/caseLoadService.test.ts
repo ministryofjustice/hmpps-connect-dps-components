@@ -1,17 +1,17 @@
 import { Request, Response } from 'express'
-import Logger from 'bunyan'
 import { PrisonUser } from './types/HmppsUser'
 import CaseLoadService from './caseLoadService'
 import ManageUsersApiClient from './data/manageUsersApi/manageUsersApiClient'
 import CaseLoad from './types/CaseLoad'
 import { UserCaseloadDetail } from './types/UserCaseLoadDetail'
+import { ConnectDpsComponentLogger } from './types/ConnectDpsComponentLogger'
 
 describe('retrieveCaseLoadData', () => {
   let req: Request
   let res: Response
   let manageUsersApiClientMock: ManageUsersApiClient
   let caseLoadService: CaseLoadService
-  let loggerMock: Logger
+  let loggerMock: ConnectDpsComponentLogger
 
   const next = jest.fn()
 
@@ -68,7 +68,7 @@ describe('retrieveCaseLoadData', () => {
       info: jest.fn(),
       warn: jest.fn(),
       error: jest.fn(),
-    } as unknown as Logger
+    } as unknown as ConnectDpsComponentLogger
 
     manageUsersApiClientMock = {
       getUserCaseloadDetail: jest.fn(),
