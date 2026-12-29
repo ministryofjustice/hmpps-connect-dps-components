@@ -1,9 +1,9 @@
 import { Request, Response } from 'express'
-import Logger from 'bunyan'
 import { PrisonUser } from './types/HmppsUser'
 import AllocationService from './allocationService'
 import AllocationsApiClient from './data/allocationsApi/allocationsApiClient'
 import { AllocationJobResponsibility } from './types/AllocationJobResponsibility'
+import { ConnectDpsComponentLogger } from './types/ConnectDpsComponentLogger'
 
 describe('retrieveCaseLoadData', () => {
   let req: Request
@@ -20,7 +20,7 @@ describe('retrieveCaseLoadData', () => {
   const loggerMock = {
     info: jest.fn(),
     error: jest.fn(),
-  } as unknown as Logger
+  } as unknown as ConnectDpsComponentLogger
 
   beforeEach(() => {
     jest.resetAllMocks()
